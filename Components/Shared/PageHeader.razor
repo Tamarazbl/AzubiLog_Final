@@ -1,0 +1,13 @@
+@* Shared page header: combines PageTitle and h1 to eliminate duplication across pages *@
+
+<PageTitle>@Title</PageTitle>
+
+<h1 class="@CssClass">@Title</h1>
+
+@code {
+    [Parameter, EditorRequired]
+    public string Title { get; set; } = string.Empty;
+
+    [Parameter]
+    public string? CssClass { get; set; }
+}
