@@ -1,0 +1,134 @@
+@page "/account/profile"
+@attribute [Authorize(Policy = "ConfirmedEmail")]
+@inject IAccountProfileService ProfileService
+@inject IStringLocalizer<SharedResource> Localizer
+@inject NavigationManager Navigation
+
+<PageTitle>@Localizer["ProfilePageTitle"]</PageTitle>
+
+<section class="account-page">
+    <div class="profile-card">
+        <div class="profile-header">
+            <div class="profile-avatar-large">
+                @GetInitials()
+            </div>
+            <div>
+                <h1>@Localizer["ProfilePageTitle"]</h1>
+                <p class="profile-subtitle">@Localizer["ProfilePageIntro"]</p>
+            </div>
+        </div>
+
+        @if (!string.IsNullOrWhiteSpace(SuccessMessage))
+        {
+            <div class="account-status">@SuccessMessage</div>
+        }
+
+        @if (!string.IsNullOrWhiteSpace(ErrorMessage))
+        {
+            <div class="account-status account-status-error">@ErrorMessage</div>
+        }
+
+        @if (Model is not null)
+        {
+            <form method="post" action="/account/profile/submit" class="account-form">
+                <fieldset>
+                    <legend>@Localizer["ProfileSectionPersonal"]</legend>
+                    <div class="profile-form-grid">
+                        <label>
+                            <span>@Localizer["AccountFirstName"]</span>
+                            <input class="form-control" type="text" name="firstName" value="@Model.FirstName" required />
+                        </label>
+                        <label>
+                            <span>@Localizer["AccountLastName"]</span>
+                            <input class="form-control" type="text" name="lastName" value="@Model.LastName" required />
+                        </label>
+                    </div>
+                    <label>
+                        <span>@Localizer["AccountEmail"]</span>
+                        <input class="form-control" type="email" value="@Model.Email" disabled />
+                    </label>
+                </fieldset>
+
+                <fieldset>
+                    <legend>@Localizer["ProfileSectionTraining"]</legend>
+                    <label>
+                        <span>@Localizer["ProfileTrainingOccupation"]</span>
+                        <input class="form-control" type="text" name="trainingOccupation" value="@Model.TrainingOccupation" />
+                    </label>
+                    <div class="profile-form-grid">
+                        <label>
+                            <span>@Localizer["ProfileSchool"]</span>
+                            <input class="form-control" type="text" name="school" value="@Model.School" />
+                        </label>
+                        <label>
+                            <span>@Localizer["ProfileClassName"]</span>
+                            <input class="form-control" type="text" name="className" value="@Model.ClassName" />
+                        </label>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>@Localizer["ProfileSectionSchedule"]</legend>
+                    <div class="profile-form-grid">
+                        <label>
+                            <span>@Localizer["ProfileWeeklyTargetHours"]</span>
+                            <input class="form-control" type="number" name="weeklyTargetHours" value="@Model.WeeklyTargetHours" min="0" max="60" step="0.5" />
+                        </label>
+                        <label>
+                            <span>@Localizer["ProfileAnnualVacationDays"]</span>
+                            <input class="form-control" type="number" name="annualVacationDays" value="@Model.AnnualVacationDays" min="0" max="60" />
+                        </label>
+                    </div>
+                </fieldset>
+
+                <button class="btn btn-primary" type="submit">@Localizer["ProfileSaveAction"]</button>
+            </form>
+        }
+        else
+        {
+            <p>@Localizer["ProfileLoading"]</p>
+        }
+    </div>
+</section>
+
+@code {
+    private AccountProfileViewModel? Model { get; set; }
+    private string? SuccessMessage { get; set; }
+    private string? ErrorMessage { get; set; }
+
+    [SupplyParameterFromQuery(Name = "saved")]
+    private string? Saved { get; set; }
+
+    [SupplyParameterFromQuery(Name = "error")]
+    private string? Error { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (!string.IsNullOrWhiteSpace(Saved))
+        {
+            SuccessMessage = Localizer["ProfileSaved"];
+        }
+
+        if (!string.IsNullOrWhiteSpace(Error))
+        {
+            ErrorMessage = Localizer["ProfileSaveFailed"];
+        }
+
+        try
+        {
+            Model = await ProfileService.GetProfileAsync();
+        }
+        catch (UnauthorizedAccessException)
+        {
+            Navigation.NavigateTo("/account/login");
+        }
+    }
+
+    private string GetInitials()
+    {
+        if (Model is null) return "?";
+        var first = Model.FirstName.Length > 0 ? Model.FirstName[0].ToString().ToUpper() : "";
+        var last = Model.LastName.Length > 0 ? Model.LastName[0].ToString().ToUpper() : "";
+        return $"{first}{last}";
+    }
+}

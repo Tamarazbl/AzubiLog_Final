@@ -53,6 +53,7 @@ namespace AzubiLog
             builder.Services.AddScoped<IReportEntryService, ReportEntryService>();
             builder.Services.AddScoped<ITodoService, TodoService>();
             builder.Services.AddScoped<IWeeklyReportPdfService, WeeklyReportPdfService>();
+            builder.Services.AddScoped<IAccountProfileService, AccountProfileService>();
             builder.Services.AddScoped<IAuthorizationHandler, ConfirmedEmailHandler>();
 
             builder.Services.AddDbContext<ApplicationDbContext>(options =>
@@ -83,7 +84,8 @@ namespace AzubiLog
                 })
                 .AddEntityFrameworkStores<ApplicationDbContext>()
                 .AddSignInManager()
-                .AddDefaultTokenProviders();
+                .AddDefaultTokenProviders()
+                .AddClaimsPrincipalFactory<AppUserClaimsPrincipalFactory>();
 
             builder.Services.Configure<RequestLocalizationOptions>(options =>
             {

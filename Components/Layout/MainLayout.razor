@@ -11,7 +11,12 @@
         <div class="top-row px-4">
             <AuthorizeView>
                 <Authorized>
-                    <a class="app-shell-account-link" href="/account/logout">@Localizer["AccountLogoutAction"]</a>
+                    <div class="user-menu">
+                        <a class="user-avatar" href="/account/profile" title="@Localizer["ProfilePageTitle"]">
+                            @GetInitials(context)
+                        </a>
+                        <a class="app-shell-account-link" href="/account/logout">@Localizer["AccountLogoutAction"]</a>
+                    </div>
                 </Authorized>
                 <NotAuthorized>
                     <a class="app-shell-account-link" href="/account/login">@Localizer["AccountLoginAction"]</a>
@@ -56,5 +61,22 @@
     {
         CurrentTheme = args.Value?.ToString() == "dark" ? "dark" : "light";
         await JsRuntime.InvokeVoidAsync("azubiLogPreferences.setTheme", CurrentTheme);
+    }
+
+    private static string GetInitials(AuthenticationState context)
+    {
+        var claims = context.User.Claims;
+        var firstName = claims.FirstOrDefault(c => c.Type == "FirstName")?.Value ?? string.Empty;
+        var lastName = claims.FirstOrDefault(c => c.Type == "LastName")?.Value ?? string.Empty;
+
+        if (string.IsNullOrEmpty(firstName) && string.IsNullOrEmpty(lastName))
+        {
+            var name = context.User.Identity?.Name ?? "?";
+            return name.Length > 0 ? name[0].ToString().ToUpper() : "?";
+        }
+
+        var first = firstName.Length > 0 ? firstName[0].ToString().ToUpper() : "";
+        var last = lastName.Length > 0 ? lastName[0].ToString().ToUpper() : "";
+        return $"{first}{last}";
     }
 }
