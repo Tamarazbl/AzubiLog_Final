@@ -1,0 +1,28 @@
+@page "/StatusCode/{Code:int}"
+
+<PageTitle>Error @Code</PageTitle>
+
+<h1 class="text-danger">Error @Code</h1>
+
+@switch (Code)
+{
+    case 404:
+        <p>The requested resource could not be found.</p>
+        break;
+    case 403:
+        <p>You do not have permission to access this resource.</p>
+        break;
+    case 500:
+        <p>An internal server error occurred. Please try again later.</p>
+        break;
+    default:
+        <p>An unexpected error occurred (status code @Code).</p>
+        break;
+}
+
+<a href="/" class="btn btn-primary mt-3">Return to Home</a>
+
+@code {
+    [Parameter]
+    public int Code { get; set; }
+}

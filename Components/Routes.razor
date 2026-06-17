@@ -3,4 +3,13 @@
         <RouteView RouteData="routeData" DefaultLayout="typeof(Layout.MainLayout)" />
         <FocusOnNavigate RouteData="routeData" Selector="h1" />
     </Found>
+    <NotFound>
+        <PageTitle>Not Found</PageTitle>
+        <LayoutView Layout="typeof(Layout.MainLayout)">
+            <div class="alert alert-warning" role="alert">
+                <h4 class="alert-heading">Page not found</h4>
+                <p>The page you requested could not be found. Please check the URL or navigate using the menu.</p>
+            </div>
+        </LayoutView>
+    </NotFound>
 </Router>
