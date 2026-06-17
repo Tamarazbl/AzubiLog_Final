@@ -495,4 +495,46 @@
   <data name="ReportEntryNextDay" xml:space="preserve">
     <value>Nächster Tag</value>
   </data>
+  <data name="ProfilePageTitle" xml:space="preserve">
+    <value>Mein Konto</value>
+  </data>
+  <data name="ProfilePageIntro" xml:space="preserve">
+    <value>Verwalte deine persönlichen Daten und Ausbildungseinstellungen.</value>
+  </data>
+  <data name="ProfileSectionPersonal" xml:space="preserve">
+    <value>Persönliche Daten</value>
+  </data>
+  <data name="ProfileSectionTraining" xml:space="preserve">
+    <value>Ausbildung</value>
+  </data>
+  <data name="ProfileSectionSchedule" xml:space="preserve">
+    <value>Arbeitszeiten &amp; Urlaub</value>
+  </data>
+  <data name="ProfileTrainingOccupation" xml:space="preserve">
+    <value>Ausbildungsberuf</value>
+  </data>
+  <data name="ProfileSchool" xml:space="preserve">
+    <value>Berufsschule</value>
+  </data>
+  <data name="ProfileClassName" xml:space="preserve">
+    <value>Klasse</value>
+  </data>
+  <data name="ProfileWeeklyTargetHours" xml:space="preserve">
+    <value>Wochenstunden (Soll)</value>
+  </data>
+  <data name="ProfileAnnualVacationDays" xml:space="preserve">
+    <value>Jahresurlaub (Tage)</value>
+  </data>
+  <data name="ProfileSaveAction" xml:space="preserve">
+    <value>Änderungen speichern</value>
+  </data>
+  <data name="ProfileSaved" xml:space="preserve">
+    <value>Deine Änderungen wurden gespeichert.</value>
+  </data>
+  <data name="ProfileSaveFailed" xml:space="preserve">
+    <value>Speichern fehlgeschlagen. Bitte prüfe deine Eingaben.</value>
+  </data>
+  <data name="ProfileLoading" xml:space="preserve">
+    <value>Profil wird geladen...</value>
+  </data>
 </root>

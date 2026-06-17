@@ -256,3 +256,107 @@ h1:focus {
         text-decoration: underline;
     }
 }
+
+/* User avatar in top bar */
+.user-menu {
+    align-items: center;
+    display: flex;
+    gap: 0.75rem;
+}
+
+.user-avatar {
+    align-items: center;
+    background: linear-gradient(135deg, var(--app-primary), var(--app-primary-hover));
+    border-radius: 50%;
+    color: var(--app-primary-contrast);
+    display: flex;
+    font-size: 0.8rem;
+    font-weight: 800;
+    height: 2.2rem;
+    justify-content: center;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+    width: 2.2rem;
+    transition: box-shadow 0.15s ease;
+}
+
+.user-avatar:hover {
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--app-primary) 28%, transparent);
+    color: var(--app-primary-contrast);
+    text-decoration: none;
+}
+
+/* Profile page */
+.profile-card {
+    background: var(--app-surface);
+    border: 1px solid color-mix(in srgb, var(--app-border) 62%, transparent);
+    border-radius: 12px;
+    box-shadow: 0 18px 44px rgba(15, 23, 42, 0.06);
+    display: grid;
+    gap: 1.2rem;
+    max-width: 40rem;
+    padding: 1.8rem;
+    width: 100%;
+}
+
+.profile-header {
+    align-items: center;
+    display: flex;
+    gap: 1rem;
+}
+
+.profile-header h1 {
+    color: var(--app-text);
+    font-size: 1.5rem;
+    font-weight: 850;
+    margin: 0;
+}
+
+.profile-subtitle {
+    color: var(--app-text-muted);
+    font-size: 0.9rem;
+    margin: 0;
+}
+
+.profile-avatar-large {
+    align-items: center;
+    background: linear-gradient(135deg, var(--app-primary), var(--app-primary-hover));
+    border-radius: 50%;
+    color: var(--app-primary-contrast);
+    display: flex;
+    flex-shrink: 0;
+    font-size: 1.3rem;
+    font-weight: 800;
+    height: 3.5rem;
+    justify-content: center;
+    letter-spacing: 0.02em;
+    width: 3.5rem;
+}
+
+.profile-card fieldset {
+    border: none;
+    display: grid;
+    gap: 0.85rem;
+    margin: 0;
+    padding: 0;
+}
+
+.profile-card fieldset legend {
+    color: var(--app-primary);
+    font-size: 0.82rem;
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+    padding: 0;
+}
+
+.profile-form-grid {
+    display: grid;
+    gap: 0.85rem;
+    grid-template-columns: 1fr 1fr;
+}
+
+@media (max-width: 480px) {
+    .profile-form-grid {
+        grid-template-columns: 1fr;
+    }
+}

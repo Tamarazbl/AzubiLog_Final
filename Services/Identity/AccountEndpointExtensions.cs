@@ -124,6 +124,31 @@ public static class AccountEndpointExtensions
             return Results.Redirect("/account/login?reset=true");
         }).AllowAnonymous().DisableAntiforgery();
 
+        endpoints.MapPost("/account/profile/submit", async (
+            HttpContext context,
+            IAccountProfileService profileService) =>
+        {
+            var form = await context.Request.ReadFormAsync();
+            var model = new AccountProfileViewModel
+            {
+                FirstName = form["firstName"].ToString(),
+                LastName = form["lastName"].ToString(),
+                School = form["school"].ToString(),
+                ClassName = form["className"].ToString(),
+                TrainingOccupation = form["trainingOccupation"].ToString(),
+                WeeklyTargetHours = double.TryParse(form["weeklyTargetHours"], out var hours) ? hours : 40,
+                AnnualVacationDays = int.TryParse(form["annualVacationDays"], out var days) ? days : 30
+            };
+
+            if (string.IsNullOrWhiteSpace(model.FirstName) || string.IsNullOrWhiteSpace(model.LastName))
+            {
+                return Results.Redirect("/account/profile?error=invalid");
+            }
+
+            var success = await profileService.UpdateProfileAsync(model, context.RequestAborted);
+            return Results.Redirect(success ? "/account/profile?saved=true" : "/account/profile?error=failed");
+        }).RequireAuthorization("ConfirmedEmail").DisableAntiforgery();
+
         return endpoints;
     }
 
